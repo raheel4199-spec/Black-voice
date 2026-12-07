@@ -1,0 +1,262 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII public profile, role, wallet balances, and agency affiliation for a BLACK VOICE CHAT user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Display name" },
+        "avatarUrl": { "type": "string", "description": "Profile avatar URL or local drawable key" },
+        "frameId": { "type": "string", "description": "Active avatar frame ID" },
+        "bio": { "type": "string", "description": "User bio" },
+        "numericId": { "type": "string", "description": "Short numeric display ID" },
+        "level": { "type": "integer", "description": "User level" },
+        "nobleTier": { "type": "string", "description": "Aristocracy/VIP tier" },
+        "coins": { "type": "integer", "description": "Spendable coin balance" },
+        "diamonds": { "type": "integer", "description": "Earned diamond balance" },
+        "agencyId": { "type": "string", "description": "Associated agency ID" },
+        "role": { "type": "string", "enum": ["member", "host", "agency_owner", "super_admin"] },
+        "banned": { "type": "boolean", "description": "Account suspension flag" },
+        "searchable": { "type": "boolean", "description": "Discoverability flag" },
+        "followersCount": { "type": "integer", "description": "Followers count" },
+        "followingCount": { "type": "integer", "description": "Following count" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "role", "banned", "searchable", "coins", "diamonds", "createdAt", "updatedAt"]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Isolated PII record containing user email and notification preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authoritative Super Admin record for BLACK owner controls.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "label", "createdAt"]
+    },
+    "Agency": {
+      "title": "Agency",
+      "description": "Voice chat talent agency record.",
+      "type": "object",
+      "properties": {
+        "agencyId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "commissionRate": { "type": "integer" },
+        "memberCount": { "type": "integer" },
+        "totalDiamonds": { "type": "integer" },
+        "verified": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["agencyId", "name", "ownerUid", "commissionRate", "verified", "active", "createdAt", "updatedAt"]
+    },
+    "GiftItem": {
+      "title": "GiftItem",
+      "description": "Catalog gift item with category, price, and animation key.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "coinCost": { "type": "integer" },
+        "diamondValue": { "type": "integer" },
+        "iconKey": { "type": "string" },
+        "animationKey": { "type": "string" },
+        "tagLabel": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "coinCost", "diamondValue", "iconKey", "animationKey", "active", "createdAt", "updatedAt"]
+    },
+    "VoiceRoom": {
+      "title": "VoiceRoom",
+      "description": "Live voice chat room metadata.",
+      "type": "object",
+      "properties": {
+        "numericId": { "type": "string" },
+        "title": { "type": "string" },
+        "topic": { "type": "string" },
+        "category": { "type": "string" },
+        "countryFlag": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "ownerAvatar": { "type": "string" },
+        "backgroundKey": { "type": "string" },
+        "locked": { "type": "boolean" },
+        "passwordCode": { "type": "string" },
+        "managerUids": { "type": "array" },
+        "onlineCount": { "type": "integer" },
+        "speakerCount": { "type": "integer" },
+        "trophyCount": { "type": "integer" },
+        "pkPercent": { "type": "integer" },
+        "status": { "type": "string", "enum": ["live", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["numericId", "title", "category", "ownerUid", "ownerName", "locked", "managerUids", "status", "createdAt", "updatedAt"]
+    },
+    "MicSeat": {
+      "title": "MicSeat",
+      "description": "Individual voice seat (1-15) inside a room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "seatNumber": { "type": "integer" },
+        "occupantUid": { "type": "string" },
+        "occupantName": { "type": "string" },
+        "occupantAvatar": { "type": "string" },
+        "locked": { "type": "boolean" },
+        "mutedByAdmin": { "type": "boolean" },
+        "selfMuted": { "type": "boolean" },
+        "speaking": { "type": "boolean" },
+        "giftHeat": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "seatNumber", "occupantUid", "locked", "mutedByAdmin", "selfMuted", "speaking", "giftHeat", "updatedAt"]
+    },
+    "RoomMember": {
+      "title": "RoomMember",
+      "description": "Presence and moderation state of a user inside a room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "role": { "type": "string", "enum": ["owner", "manager", "member"] },
+        "blacklisted": { "type": "boolean" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "userId", "displayName", "role", "blacklisted", "joinedAt"]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "Chat, emoji, gift, or system message in a room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderLevel": { "type": "integer" },
+        "messageType": { "type": "string", "enum": ["text", "emoji", "gift", "system"] },
+        "content": { "type": "string" },
+        "giftId": { "type": "string" },
+        "emojiKey": { "type": "string" },
+        "comboCount": { "type": "integer" },
+        "targetName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderUid", "senderName", "messageType", "content", "createdAt"]
+    },
+    "WebRtcSignal": {
+      "title": "WebRtcSignal",
+      "description": "WebRTC peer audio SDP offer/answer or ICE candidate signal.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "fromUid": { "type": "string" },
+        "toUid": { "type": "string" },
+        "signalType": { "type": "string", "enum": ["offer", "answer", "ice"] },
+        "payload": { "type": "string" },
+        "sdpMid": { "type": "string" },
+        "sdpMLineIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "fromUid", "toUid", "signalType", "payload", "createdAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Wallet ledger entry for top-ups, gifts, and diamond withdrawals.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "counterpartyUid": { "type": "string" },
+        "txType": { "type": "string", "enum": ["topup_request", "withdraw_request", "gift_sent", "admin_credit"] },
+        "amount": { "type": "integer" },
+        "note": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "completed", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "txType", "amount", "status", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Global marquee announcement controlled by BLACK Super Admin.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["text", "active", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User public profile and wallet balances"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateAccount" },
+      "description": "User private PII document"
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Super Admin role authorizations"
+    },
+    "/agencies/{agencyId}": {
+      "schema": { "$ref": "#/entities/Agency" },
+      "description": "Agencies directory"
+    },
+    "/gifts/{giftId}": {
+      "schema": { "$ref": "#/entities/GiftItem" },
+      "description": "Gift catalog managed by BLACK"
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/VoiceRoom" },
+      "description": "Live voice chat rooms"
+    },
+    "/rooms/{roomId}/seats/{seatId}": {
+      "schema": { "$ref": "#/entities/MicSeat" },
+      "description": "15 numbered mic seats per room"
+    },
+    "/rooms/{roomId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/RoomMember" },
+      "description": "Online listeners and room blacklist/role state"
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RoomMessage" },
+      "description": "Room chat, emoji, and gift feed"
+    },
+    "/rooms/{roomId}/signals/{signalId}": {
+      "schema": { "$ref": "#/entities/WebRtcSignal" },
+      "description": "WebRTC peer audio SDP and ICE signaling"
+    },
+    "/wallet_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Coins and diamonds ledger"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Global lobby/room announcements"
+    }
+  }
+}
